@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11111b">
+<title>Твой 2026 — личный Wrapped</title>
+<style>
+:root{--bg:#101018;--ink:#fff;--muted:#aaa8bc;--pink:#ff4e9b;--orange:#ff9b50;--violet:#8b6cff;--cyan:#58e1d2;--lime:#d8f36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 15% 15%,#7b39a533,transparent 30%),radial-gradient(circle at 90% 70%,#ff4e9b22,transparent 28%);z-index:-1}
+button{font:inherit}.top{position:fixed;top:0;left:0;right:0;z-index:5;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#101018ee,transparent)}
+.brand{font-weight:900;letter-spacing:-.7px}.brand span{color:var(--pink)}.counter{color:var(--muted);font-size:13px;font-weight:700}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--orange),var(--cyan));z-index:8;width:0;transition:width .35s}
+.deck{min-height:100svh;display:grid;place-items:center;padding:80px 20px 70px}
+.slide{width:min(920px,100%);min-height:min(680px,calc(100svh - 150px));display:none;position:relative;overflow:hidden;border:1px solid #ffffff17;border-radius:32px;padding:clamp(28px,6vw,72px);background:linear-gradient(145deg,#222132eF,#171722f5);box-shadow:0 30px 100px #0007;animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+.slide.active{display:flex;flex-direction:column;justify-content:center}.slide:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(75px);opacity:.2;right:-140px;bottom:-170px;background:var(--glow,var(--pink));pointer-events:none}
+@keyframes enter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:12px;color:var(--muted);font-weight:800;margin-bottom:22px}
+h1,h2,p{margin-top:0}h1{font-size:clamp(48px,9vw,100px);line-height:.91;letter-spacing:-.075em;margin-bottom:24px}h2{font-size:clamp(34px,6vw,64px);line-height:.98;letter-spacing:-.06em;margin-bottom:20px}
+p{font-size:clamp(16px,2vw,20px);line-height:1.55;color:#d4d1e0;max-width:680px}
+.gradient{background:linear-gradient(100deg,#ff4e9b,#ffae57 55%,#d7f36a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big-num{font-size:clamp(70px,14vw,150px);font-weight:950;letter-spacing:-.09em;line-height:.9}.small{font-size:13px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.pill{border:1px solid #ffffff24;background:#ffffff0b;border-radius:99px;padding:9px 14px;color:#e9e6f4;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:20px}.tile{background:#ffffff0b;border:1px solid #ffffff16;border-radius:20px;padding:20px;min-height:130px}.tile b{display:block;font-size:clamp(24px,4vw,42px);letter-spacing:-2px;margin:6px 0}.tile span{color:var(--muted);font-size:13px}
+.quote{font-size:clamp(26px,5vw,50px);line-height:1.12;letter-spacing:-.04em;font-weight:850;max-width:700px}.quote em{font-style:normal;color:var(--lime)}
+.list{display:grid;gap:12px;margin-top:22px}.line{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#ffffff0a}.emoji{font-size:25px;width:38px}.line strong{display:block}.line small{color:var(--muted)}
+.sticker{position:absolute;right:7%;top:10%;font-size:clamp(42px,8vw,90px);transform:rotate(12deg);filter:drop-shadow(0 12px 20px #0008);animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px) rotate(7deg)}}
+.actions{position:fixed;bottom:18px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:6}.nav{border:0;border-radius:99px;padding:13px 22px;background:#f4f0ff;color:#15131d;font-weight:850;cursor:pointer;box-shadow:0 8px 30px #0005}.nav.secondary{background:#ffffff12;color:white;border:1px solid #ffffff25}.nav:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:5px}.dot{width:5px;height:5px;border-radius:10px;background:#ffffff38}.dot.on{width:18px;background:var(--pink)}
+.spark{position:absolute;inset:0;pointer-events:none;overflow:hidden}.spark i{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--spark);animation:drift 8s linear infinite;opacity:.65}@keyframes drift{from{transform:translateY(110vh) scale(.4)}to{transform:translateY(-20vh) scale(1.5)}}
+.cta{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:13px 18px;border-radius:14px;background:var(--pink);color:white;text-decoration:none;font-weight:850;border:0;cursor:pointer}
+.footer-note{font-size:12px;color:#8f8ba1;margin-top:22px;max-width:640px}
+.reveal{border:1px solid #ffffff25;background:#ffffff0b;color:white;border-radius:16px;padding:14px 18px;text-align:left;cursor:pointer;width:100%;margin-top:10px}.answer{display:none;color:var(--lime);padding:10px 4px 0;font-weight:750}.reveal.open .answer{display:block}
+@media(max-width:600px){.slide{border-radius:24px;min-height:calc(100svh - 150px);padding:28px 23px}.grid{gap:9px}.tile{padding:14px;min-height:115px}.actions{bottom:12px}.nav{padding:12px 17px}.dots{gap:3px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="top"><div class="brand">ЯНДЕКС <span>НАСТРОЕНИЙ</span> <small style="font-size:10px;color:#8f8ba1">/ unofficial</small></div><div class="counter" id="counter">01 / 10</div></header>
+<div class="spark" id="spark"></div>
+<main class="deck">
+<section class="slide active" style="--glow:#ff4e9b">
+ <div class="eyebrow">Твой персональный музыкально-жизненный отчёт · 2026</div>
+ <h1>Год был<br><span class="gradient">насыщенный.</span></h1>
+ <p>Ты не просто прожила 2026-й. Ты редактировала его, пересобирала, задавала уточняющие вопросы и просила: «только вот это, больше ничего не меняй».</p>
+ <div class="pills"><span class="pill">драма</span><span class="pill">бьюти-лаборатория</span><span class="pill">финансовый менеджмент</span><span class="pill">самостоятельность</span></div>
+ <div class="sticker">✦</div>
+</section>
+<section class="slide" style="--glow:#8b6cff">
+ <div class="eyebrow">Твой главный жанр</div>
+ <div class="big-num gradient">4K</div>
+ <h2>«Разобраться, но красиво»</h2>
+ <p>В одном плейлисте у тебя соседствуют финансовые таблицы, маникюр, уход за волосами, бытовые квесты и очень конкретные требования к ретуши.</p>
+ <div class="grid"><div class="tile"><span>Визуальный вкус</span><b>натурально</b><span>без эффекта «это уже другой человек»</span></div><div class="tile"><span>Подход к делу</span><b>по шагам</b><span>покажи куда нажать и что делать</span></div></div>
+</section>
+<section class="slide" style="--glow:#ff9b50">
+ <div class="eyebrow">Топ тем года · редакционный рейтинг</div>
+ <h2>Твои главные <span class="gradient">хиты</span></h2>
+ <div class="list">
+  <div class="line"><div class="emoji">💅</div><div><strong>Маникюр и свой мини-бизнес</strong><small>практика, инструменты, прайс, дизайн</small></div></div>
+  <div class="line"><div class="emoji">💇‍♀️</div><div><strong>Волосы: сезон перезагрузки</strong><small>цвет, уход, восстановление, «больше не осветляем»</small></div></div>
+  <div class="line"><div class="emoji">💸</div><div><strong>Деньги под контролем</strong><small>бюджет, обязательные платежи, долги, приложение</small></div></div>
+  <div class="line"><div class="emoji">🧠</div><div><strong>Разобраться в себе и отношениях</strong><small>границы, чувства, решения и их последствия</small></div></div>
+  <div class="line"><div class="emoji">🛠️</div><div><strong>Бытовой техподдержка-режим</strong><small>плита, ноутбук, фреза, настройки и прочие боссы</small></div></div>
+ </div>
+</section>
+<section class="slide" style="--glow:#58e1d2">
+ <div class="eyebrow">Самая узнаваемая фраза</div>
+ <div class="quote">«Сделай аккуратнее.<br><em>Но больше ничего не меняй.</em>»</div>
+ <p style="margin-top:26px">Это не просто пожелание к обработке фото. Это, кажется, универсальная жизненная стратегия: улучшить конкретную деталь, не потеряв себя по дороге.</p>
+ <div class="sticker">🪞</div>
+</section>
+<section class="slide" style="--glow:#d8f36a">
+ <div class="eyebrow">Цифры, которые реально засветились в переписках</div>
+ <h2>Твой год в <span class="gradient">числах</span></h2>
+ <div class="grid">
+  <div class="tile"><span>Длина волос, которую обсуждали</span><b>≈55 см</b><span>проект «бережно отрастить»</span></div>
+  <div class="tile"><span>Аренда в бюджетном плане</span><b>25 000 ₽</b><span>обязательный платёж месяца</span></div>
+  <div class="tile"><span>Стартовый прайс на наращивание</span><b>от 1 000 ₽</b><span>первые ступени своего дела</span></div>
+  <div class="tile"><span>Потолок на шампунь + бальзам</span><b>1 500 ₽</b><span>разумная красота без разорения</span></div>
+ </div>
+ <p class="footer-note">Это конкретные цифры из обсуждений, а не полный финансовый или медицинский отчёт.</p>
+</section>
+<section class="slide" style="--glow:#ff4e9b">
+ <div class="eyebrow">Арка персонажа · без спойлеров, но с ростом</div>
+ <h2>От «как правильно?»<br>к <span class="gradient">«я сама решу»</span></h2>
+ <p>В течение года было много попыток настроить жизнь: отношения, деньги, внешность, работу и быт. К концу года особенно заметна одна линия — желание опираться на себя, а не только подстраиваться под обстоятельства.</p>
+ <div class="pills"><span class="pill">больше самостоятельности</span><span class="pill">яснее границы</span><span class="pill">свои планы</span></div>
+ <div class="sticker">🦋</div>
+</section>
+<section class="slide" style="--glow:#8b6cff">
+ <div class="eyebrow">Награды сезона</div>
+ <h2>И премия уходит…</h2>
+ <div class="list">
+  <div class="line"><div class="emoji">🏆</div><div><strong>«Главный арт-директор»</strong><small>за точность формулировки «только волосы»</small></div></div>
+  <div class="line"><div class="emoji">🧾</div><div><strong>«Финансовый стратег»</strong><small>за попытку заставить каждый рубль работать</small></div></div>
+  <div class="line"><div class="emoji">🧰</div><div><strong>«Я починю это сама»</strong><small>за смелость перед любой кнопкой и фрезой</small></div></div>
+  <div class="line"><div class="emoji">🎬</div><div><strong>«Сценарист сюжетных поворотов»</strong><small>за год, в котором скучно не было</small></div></div>
+ </div>
+</section>
+<section class="slide" style="--glow:#ff9b50">
+ <div class="eyebrow">Скрытая статистика · по вайбу переписок</div>
+ <h2>Твой внутренний <span class="gradient">алгоритм</span></h2>
+ <button class="reveal" onclick="this.classList.toggle('open')"><strong>Когда что-то не получается…</strong><div class="answer">Сначала: «почему?». Потом: «подожди». Затем — фото, уточнение и ещё один заход. 💀</div></button>
+ <button class="reveal" onclick="this.classList.toggle('open')"><strong>Когда результат почти идеальный…</strong><div class="answer">«Отлично, но вот эту одну маленькую деталь…» — и начинается второй сезон.</div></button>
+ <button class="reveal" onclick="this.classList.toggle('open')"><strong>Твой главный критерий качества…</strong><div class="answer">Чтобы было понятно, красиво, реалистично и без лишней самодеятельности.</div></button>
+ <p class="footer-note">Открой карточки — это наблюдения по стилю общения, не вычисленные метрики.</p>
+</section>
+<section class="slide" style="--glow:#58e1d2">
+ <div class="eyebrow">Тизер следующего сезона</div>
+ <h2>2027, будь<br><span class="gradient">полегче.</span></h2>
+ <p>Пусть будет больше денег, спокойствия, красивых ногтей, здоровых волос, решений в свою пользу и ситуаций, которые не требуют инструкции на 14 сообщений.</p>
+ <div class="quote" style="font-size:clamp(25px,4vw,42px);margin-top:15px">Меньше «как выжить».<br><em>Больше «как мне нравится».</em></div>
+</section>
+<section class="slide" style="--glow:#ff4e9b">
+ <div class="eyebrow">Конец отчёта · начало нового плейлиста</div>
+ <h1>Это была<br><span class="gradient">твоя эра.</span></h1>
+ <p>Не идеальная. Не всегда лёгкая. Зато очень твоя — с характером, вкусом к деталям и стойким намерением разобраться.</p>
+ <button class="cta" onclick="restart()">↻ Переслушать год</button>
+ <div class="footer-note">Собрано по доступному контексту наших переписок. Неофициальный фанатский Wrapped — без доступа к полному счётчику сообщений.</div>
+</section>
+</main>
+<nav class="actions"><button class="nav secondary" id="prev" onclick="goSlide(-1)">←</button><div class="dots" id="dots"></div><button class="nav" id="next" onclick="goSlide(1)">Дальше →</button></nav>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let index=0;
+const dots=document.getElementById('dots');slides.forEach((_,i)=>{const d=document.createElement('i');d.className='dot';d.onclick=()=>show(i);dots.appendChild(d)});
+function show(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===index));document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');document.getElementById('progress').style.width=((index+1)/slides.length*100)+'%';document.getElementById('prev').disabled=index===0;document.getElementById('next').textContent=index===slides.length-1?'Сначала ↻':'Дальше →'}
+function goSlide(d){if(index===slides.length-1&&d===1)show(0);else show(index+d)}function restart(){show(0)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')goSlide(1);if(e.key==='ArrowLeft')goSlide(-1)});
+let sx=0;document.addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>55)move(dx<0?1:-1)},{passive:true});
+const spark=document.getElementById('spark');for(let i=0;i<34;i++){let p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.animationDelay=(-Math.random()*9)+'s';p.style.animationDuration=(6+Math.random()*8)+'s';p.style.setProperty('--spark',['#ff4e9b','#ff9b50','#58e1d2','#d8f36a'][i%4]);spark.appendChild(p)}show(0);
+</script>
+</body></html>
